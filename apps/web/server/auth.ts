@@ -155,6 +155,9 @@ if (oauth.wellKnownUrl) {
     clientSecret: oauth.clientSecret,
     allowDangerousEmailAccountLinking: oauth.allowDangerousEmailAccountLinking,
     checks: ["pkce", "state"],
+    client: {
+      id_token_signed_response_alg: oauth.signingAlgorithm,
+    },
     httpOptions: {
       timeout: oauth.timeout,
     },
