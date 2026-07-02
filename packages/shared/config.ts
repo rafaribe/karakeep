@@ -55,6 +55,7 @@ const allEnv = z.object({
   OAUTH_TIMEOUT: z.coerce.number().optional().default(3500),
   OAUTH_SCOPE: z.string().default("openid email profile"),
   OAUTH_PROVIDER_NAME: z.string().default("Custom Provider"),
+  OAUTH_SIGNING_ALGORITHM: z.string().default("RS256"),
   TURNSTILE_SITE_KEY: z.string().optional(),
   TURNSTILE_SECRET_KEY: z.string().optional(),
   OPENAI_API_KEY: z.string().optional(),
@@ -283,6 +284,7 @@ const serverConfigSchema = allEnv.transform((val, ctx) => {
         scope: val.OAUTH_SCOPE,
         name: val.OAUTH_PROVIDER_NAME,
         timeout: val.OAUTH_TIMEOUT,
+        signingAlgorithm: val.OAUTH_SIGNING_ALGORITHM,
       },
       turnstile: {
         enabled: val.TURNSTILE_SITE_KEY !== undefined,
